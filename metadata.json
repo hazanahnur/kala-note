@@ -1,0 +1,6 @@
+{
+  "name": "Ruang Cerita",
+  "description": "Ruang menulis pribadi yang hangat dan tenang untuk penulis pemula: Bank Ide, Editor dengan autosave, Template tulisan, dan Jurnal Cerita.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

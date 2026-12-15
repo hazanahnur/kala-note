@@ -1,0 +1,303 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil dan preferensi pribadi penulis di Ruang Cerita.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "aiConsent": { "type": "string", "enum": ["unset", "granted", "declined"] },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "writingIntention": { "type": "string", "minLength": 0, "maxLength": 300, "description": "Niat atau arah menulis pribadi pengguna di halaman Beranda." },
+        "yearlyGoal": { "type": "object", "description": "Target menulis tahunan opsional ({ year, target, unit })." },
+        "monthlyGoal": { "type": "object", "description": "Target menulis bulanan opsional ({ monthKey, target, unit })." },
+        "dailyChecklist": { "type": "object", "description": "Daftar ceklis target hari ini ({ dateKey, items })." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "aiConsent", "theme", "createdAt", "updatedAt"]
+    },
+    "Idea": {
+      "title": "Idea",
+      "description": "Catatan ide cerita atau gagasan di halaman Ide.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 8000 },
+        "dateKey": { "type": "string", "minLength": 0, "maxLength": 10, "pattern": "^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$", "description": "Tanggal hari ide ditulis (YYYY-MM-DD)." },
+        "tags": { "type": "array", "description": "Maksimal 10 tag." },
+        "genre": { "type": "string", "enum": ["cerpen", "artikel", "puisi", "adegan"] },
+        "status": { "type": "string", "enum": ["benih", "dikembangkan", "draf", "editor", "selesai"] },
+        "sourceJournalId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "notes", "tags", "genre", "status", "sourceJournalId", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Wadah proyek tulisan seperti novel, antologi, atau cerita berseri.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 0, "maxLength": 2000 },
+        "kind": { "type": "string", "enum": ["novel", "antologi", "seri", "cerpen", "puisi", "artikel"] },
+        "status": { "type": "string", "enum": ["benih", "dikembangkan", "draf", "editor", "selesai"] },
+        "deadline": { "type": "string", "minLength": 0, "maxLength": 10, "pattern": "^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$", "description": "Tanggal deadline opsional proyek (YYYY-MM-DD)." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "description", "kind", "status", "createdAt", "updatedAt"]
+    },
+    "CharacterCard": {
+      "title": "CharacterCard",
+      "description": "Kartu karakter (Story Bible) milik sebuah proyek.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "personality": { "type": "string", "minLength": 0, "maxLength": 2000 },
+        "consistencyNotes": { "type": "string", "minLength": 0, "maxLength": 3000 },
+        "imageDataUrl": { "type": "string", "minLength": 0, "maxLength": 260000, "description": "Gambar atau sketsa karakter terkompresi dalam format data URL (opsional)." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "projectId", "name", "role", "personality", "consistencyNotes", "createdAt", "updatedAt"]
+    },
+    "StoryArcBeat": {
+      "title": "StoryArcBeat",
+      "description": "Poin atau tahapan alur cerita (story arc/plot) milik sebuah proyek.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "stage": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "summary": { "type": "string", "minLength": 0, "maxLength": 5000 },
+        "linkedChapterId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "linkedChapterNote": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "order": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "projectId", "title", "stage", "summary", "linkedChapterId", "linkedChapterNote", "order", "createdAt", "updatedAt"]
+    },
+    "Writing": {
+      "title": "Writing",
+      "description": "Draf tulisan atau bab dari sebuah proyek di Tulisanku.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "content": { "type": "string", "minLength": 0, "maxLength": 200000 },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 15000 },
+        "genre": { "type": "string", "enum": ["cerpen", "artikel", "puisi", "adegan"] },
+        "status": { "type": "string", "enum": ["benih", "dikembangkan", "draf", "editor", "selesai"] },
+        "ideaId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "templateName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "wordCount": { "type": "integer" },
+        "projectId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "chapterOrder": { "type": "integer" },
+        "deadline": { "type": "string", "minLength": 0, "maxLength": 10, "pattern": "^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$", "description": "Tanggal deadline opsional bab (YYYY-MM-DD)." },
+        "editorFont": { "type": "string", "enum": ["sans", "serif", "mono"], "description": "Jenis font default dokumen di editor (sans, serif, atau mono)." },
+        "editorFontSize": { "type": "integer", "enum": [14, 16, 18, 22, 26], "description": "Ukuran font default dokumen di editor dalam piksel (14, 16, 18, 22, 26)." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "content", "notes", "genre", "status", "ideaId", "templateName", "wordCount", "createdAt", "updatedAt"]
+    },
+    "WritingVersion": {
+      "title": "WritingVersion",
+      "description": "Riwayat versi tersimpan untuk satu tulisan atau bab.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "writingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "content": { "type": "string", "minLength": 0, "maxLength": 200000 },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 15000 },
+        "wordCount": { "type": "integer" },
+        "label": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "editorFont": { "type": "string", "enum": ["sans", "serif", "mono"] },
+        "editorFontSize": { "type": "integer", "enum": [14, 16, 18, 22, 26] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "writingId", "title", "content", "notes", "wordCount", "label", "createdAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Entri pribadi game Kulik Harimu di Jurnal Cerita.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "mood": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "moment": { "type": "string", "minLength": 0, "maxLength": 4000 },
+        "whyFelt": { "type": "string", "minLength": 0, "maxLength": 4000 },
+        "followupQuestions": { "type": "array", "description": "Maksimal 2 pertanyaan lanjutan." },
+        "followupAnswers": { "type": "array", "description": "Maksimal 2 jawaban lanjutan." },
+        "sensoryDetails": { "type": "string", "minLength": 0, "maxLength": 4000 },
+        "wantOrFear": { "type": "string", "minLength": 0, "maxLength": 4000 },
+        "gratitude": { "type": "string", "minLength": 0, "maxLength": 2000 },
+        "nextScene": { "type": "string", "minLength": 0, "maxLength": 4000 },
+        "usedAi": { "type": "boolean" },
+        "mode": { "type": "string", "enum": ["pertanyaan", "kertas-kosong"] },
+        "title": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "freeformContent": { "type": "string", "minLength": 0, "maxLength": 100000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "mood", "moment", "whyFelt", "followupQuestions", "followupAnswers", "sensoryDetails", "wantOrFear", "gratitude", "nextScene", "usedAi", "createdAt", "updatedAt"]
+    },
+    "CustomTemplate": {
+      "title": "CustomTemplate",
+      "description": "Template tulisan buatan pengguna.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "genre": { "type": "string", "enum": ["cerpen", "artikel", "puisi", "lainnya"] },
+        "description": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "fields": { "type": "array", "description": "Daftar kolom panduan (1..15 item)." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "genre", "description", "fields", "createdAt", "updatedAt"]
+    },
+    "WritingDay": {
+      "title": "WritingDay",
+      "description": "Catatan hari menulis per tanggal untuk ringkasan bulanan di Beranda.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "monthKey": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "monthKey", "updatedAt"]
+    },
+    "SharedLink": {
+      "title": "SharedLink",
+      "description": "Salinan baca-saja yang eksplisit dibagikan pemilik tulisan atau proyek melalui tautan acak yang dapat dijeda atau dihapus kapan saja.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["writing", "project"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subtitle": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "authorName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "content": { "type": "string", "minLength": 0, "maxLength": 200000 },
+        "editorFont": { "type": "string", "enum": ["sans", "serif", "mono"] },
+        "editorFontSize": { "type": "integer", "enum": [14, 16, 18, 22, 26] },
+        "chapters": { "type": "array", "description": "Daftar salinan bab proyek (maksimal 80 bab)." },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "targetType", "targetId", "title", "subtitle", "authorName", "content", "chapters", "active", "createdAt", "updatedAt"]
+    },
+    "ReaderFeedback": {
+      "title": "ReaderFeedback",
+      "description": "Masukan singkat dari pembaca tautan bagikan untuk penulis pemilik naskah.",
+      "type": "object",
+      "properties": {
+        "shareId": { "type": "string", "minLength": 16, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["writing", "project"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapterLabel": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "readerName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 1500 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shareId", "ownerId", "targetType", "targetId", "chapterLabel", "readerName", "comment", "isRead", "createdAt"]
+    },
+    "AppFeedback": {
+      "title": "AppFeedback",
+      "description": "Masukan atau pertanyaan pengguna Ruang Cerita yang dikirim ke pemilik/pengembang aplikasi.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "senderEmail": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "kind": { "type": "string", "enum": ["masukan", "pertanyaan"] },
+        "message": { "type": "string", "minLength": 3, "maxLength": 2000 },
+        "sourceTab": { "type": "string", "enum": ["beranda", "bank-ide", "tulisanku", "jurnal", "template"] },
+        "themeMode": { "type": "string", "enum": ["light", "dark"] },
+        "status": { "type": "string", "enum": ["baru", "dibaca", "ditindaklanjuti"] },
+        "developerNote": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "replyText": { "type": "string", "minLength": 0, "maxLength": 2000, "description": "Balasan langsung dari pengembang untuk pengguna pengirim." },
+        "repliedAt": { "type": "string", "format": "date-time", "description": "Waktu balasan terakhir dari pengembang (atau null jika belum dibalas / dihapus)." },
+        "replySeenByUser": { "type": "boolean", "description": "Menandai apakah balasan pengembang sudah dibaca oleh pengguna pengirim." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderName", "senderEmail", "kind", "message", "sourceTab", "themeMode", "status", "developerNote", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Dokumen profil pengguna yang hanya dapat diakses pemilik."
+    },
+    "/users/{userId}/ideas/{ideaId}": {
+      "schema": { "$ref": "#/entities/Idea" },
+      "description": "Koleksi catatan Ide pribadi milik pengguna."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Koleksi Proyek multi-bab milik pengguna."
+    },
+    "/users/{userId}/projects/{projectId}/characters/{characterId}": {
+      "schema": { "$ref": "#/entities/CharacterCard" },
+      "description": "Subkoleksi Kartu Karakter milik satu proyek."
+    },
+    "/users/{userId}/projects/{projectId}/storyArcs/{arcId}": {
+      "schema": { "$ref": "#/entities/StoryArcBeat" },
+      "description": "Subkoleksi poin Alur Cerita milik satu proyek."
+    },
+    "/users/{userId}/writings/{writingId}": {
+      "schema": { "$ref": "#/entities/Writing" },
+      "description": "Koleksi tulisan satuan dan bab proyek milik pengguna."
+    },
+    "/users/{userId}/writings/{writingId}/versions/{versionId}": {
+      "schema": { "$ref": "#/entities/WritingVersion" },
+      "description": "Subkoleksi riwayat versi untuk setiap tulisan atau bab."
+    },
+    "/users/{userId}/journals/{journalId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "Koleksi entri Jurnal Cerita pribadi milik pengguna."
+    },
+    "/users/{userId}/templates/{templateId}": {
+      "schema": { "$ref": "#/entities/CustomTemplate" },
+      "description": "Koleksi template tulisan buatan pengguna."
+    },
+    "/users/{userId}/writingDays/{dayId}": {
+      "schema": { "$ref": "#/entities/WritingDay" },
+      "description": "Catatan tanggal aktif menulis pengguna."
+    },
+    "/users/{userId}/readerFeedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/ReaderFeedback" },
+      "description": "Arsip permanen masukan pembaca milik penulis agar komentar tetap aman meski tautan bagikan diperbarui, dijeda, atau dicabut permanen."
+    },
+    "/sharedLinks/{shareId}": {
+      "schema": { "$ref": "#/entities/SharedLink" },
+      "description": "Salinan baca-saja tulisan/proyek yang dibagikan secara eksplisit oleh pemilik."
+    },
+    "/sharedLinks/{shareId}/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/ReaderFeedback" },
+      "description": "Masukan pembaca warisan untuk tautan bagikan aktif; hanya pemilik naskah yang dapat membaca, menandai dibaca, atau menghapus masukan."
+    },
+    "/appFeedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/AppFeedback" },
+      "description": "Masukan dan pertanyaan pengguna. Pengirim terverifikasi dapat membaca pesan miliknya sendiri (beserta balasan pengembang), sedangkan membaca seluruh data, membalas, mengubah status, dan menghapus hanya diizinkan untuk pengembang."
+    }
+  }
+}

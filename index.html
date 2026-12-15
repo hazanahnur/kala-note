@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Kala Note — Ruang Menulis Pribadi</title>
+    <meta name="description" content="Ruang menulis pribadi yang hangat dan tenang untuk penulis: catatan ide, editor dengan simpan otomatis, panduan menulis, dan jurnal cerita." />
+    <meta property="og:title" content="Kala Note — Ruang Menulis Pribadi" />
+    <meta property="og:site_name" content="Kala Note" />
+    <meta property="og:description" content="Ruang menulis pribadi yang hangat dan tenang untuk penulis: catatan ide, editor dengan simpan otomatis, panduan menulis, dan jurnal cerita." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="application-name" content="Kala Note" />
+
+    <!-- PWA & Mobile Home Screen Metadata -->
+    <link rel="manifest" href="/manifest.webmanifest?v=kalanote2" />
+    <meta name="theme-color" content="#FAF1F2" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF1F2" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#3F3242" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Kala Note" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/kala-note-apple-touch-180.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/kala-note-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/kala-note-16.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/kala-note-icon-192.png" />
+    <link rel="icon" href="/kala-note.ico" sizes="any" />
+    <link rel="shortcut icon" href="/kala-note.ico" />
+    <link rel="icon" type="image/svg+xml" href="/kala-note.svg" />
+
+    <script>
+      (function () {
+        try {
+          if (window.localStorage.getItem('ruang-cerita-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      .rc-boot-shell {
+        min-height: 100vh;
+        background: #FAF1F2;
+        color: #3F3242;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      html.dark .rc-boot-shell {
+        background: #3F3242;
+        color: #F9F2F4;
+      }
+      .rc-boot-header {
+        height: 56px;
+        border-bottom: 1px solid #EAD2D6;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+        max-width: 72rem;
+        margin: 0 auto;
+      }
+      html.dark .rc-boot-header {
+        border-bottom-color: #614F66;
+      }
+      .rc-boot-brand {
+        font-weight: 600;
+        font-size: 1.125rem;
+      }
+      .rc-boot-main {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 24px 16px;
+        display: grid;
+        gap: 16px;
+      }
+      .rc-boot-card {
+        height: 120px;
+        border-radius: 20px;
+        background: #FFF9FA;
+        border: 1px solid #EAD2D6;
+      }
+      html.dark .rc-boot-card {
+        background: #4B3C4F;
+        border-color: #614F66;
+      }
+      .rc-boot-pill {
+        width: 96px;
+        height: 34px;
+        border-radius: 12px;
+        background: #FFF9FA;
+        border: 1px solid #EAD2D6;
+      }
+      html.dark .rc-boot-pill {
+        background: #4B3C4F;
+        border-color: #614F66;
+      }
+    </style>
+
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://apis.google.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+  </head>
+  <body class="bg-[#FAF1F2] text-[#3F3242] dark:bg-[#3F3242] dark:text-[#F9F2F4] antialiased selection:bg-[#FDADB3]/45 dark:selection:bg-[#FDADB3]/35">
+    <div id="root">
+      <div class="rc-boot-shell" aria-hidden="true">
+        <div class="rc-boot-header">
+          <span class="rc-boot-brand">Kala Note</span>
+          <div class="rc-boot-pill"></div>
+        </div>
+        <div class="rc-boot-main">
+          <div class="rc-boot-card"></div>
+          <div class="rc-boot-card" style="height: 220px;"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

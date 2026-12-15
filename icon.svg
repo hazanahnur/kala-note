@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect x="8" y="8" width="496" height="496" rx="124" fill="#4B3C4F" stroke="#5D4D62" stroke-width="6" />
+
+  <!-- Warm gold halo -->
+  <path
+    d="M156 184C186 146 232 142 256 172C280 142 326 146 356 184"
+    stroke="#CEB165"
+    stroke-width="18"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Left ivory page -->
+  <path
+    d="M148 212C184 202 222 206 250 222V324C220 310 184 308 148 318V212Z"
+    fill="#FAF8F9"
+  />
+
+  <!-- Right soft blush page -->
+  <path
+    d="M364 212C328 202 290 206 262 222V324C292 310 328 308 364 318V212Z"
+    fill="#FDDDE0"
+  />
+
+  <!-- Center spine -->
+  <path
+    d="M250 220H262V326L256 334L250 326V220Z"
+    fill="#332836"
+  />
+
+  <!-- Left page lines -->
+  <rect x="176" y="242" width="58" height="14" rx="7" fill="#8C838C" />
+  <rect x="176" y="268" width="52" height="14" rx="7" fill="#8C838C" />
+
+  <!-- Right page line & blush accent dot -->
+  <rect x="278" y="242" width="58" height="14" rx="7" fill="#8C838C" />
+  <ellipse cx="316" cy="285" rx="17" ry="14" transform="rotate(-22 316 285)" fill="#F7A8AE" />
+</svg>
